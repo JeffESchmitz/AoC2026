@@ -46,11 +46,12 @@ This turns on the git hooks that block any commit or push containing puzzle inpu
 
 `swift package config set-mirror` only writes a mirror for the current clone. For a private copy, Git needs GitHub credentials (`gh auth setup-git`), and Xcode needs the account under Settings → Accounts.
 
-## Try the shared helper's tests
+## Try tests that need no puzzle input
 
-No 2026 day is solved yet, but the `fastIntegers()` helper carried over from AoC2023 has tests that need no puzzle input:
+Day 1 is solved, and its example tests run on the public example alone. So do the tests for `fastIntegers()`, the helper carried over from AoC2023:
 
 ```sh
+swift test --filter AoCTests.Day01Tests --skip '_solution'
 swift test --filter AoCTests.FastIntegersTests
 ```
 
