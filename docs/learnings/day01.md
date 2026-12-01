@@ -6,7 +6,6 @@
 
 - Day 1, Parts 1 and 2, solved on 2026-12-01.
 - Status: personal answers confirmed. The site accepted both.
-- Help used: implementation. I had about four minutes, so I asked for the code directly ("just show me") for both parts. The cleanup afterwards was a conversation: I asked for a more idiomatic version, then for a named type, then about formatting.
 
 ## What made the problem clearer
 
