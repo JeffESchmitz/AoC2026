@@ -32,3 +32,13 @@ opt_in_rules:
  - yoda_condition
  - conditional_returns_on_newline
  - shorthand_optional_binding
+
+# A function body gets its own lines, even when it is a single expression.
+# This is a text match on `func` lines only, so it does not cover one-line
+# computed properties or `init` bodies.
+custom_rules:
+  one_line_function_body:
+    name: "One-line function body"
+    regex: '\bfunc\b[^\n{]*\{[^\n]*\}[ \t]*$'
+    message: "Put the function body on its own lines."
+    severity: warning
