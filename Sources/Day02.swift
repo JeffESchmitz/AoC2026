@@ -32,11 +32,19 @@ final class Day02: AdventOfCodeDay {
         Self.distance(of: program)
     }
 
+    /// How many waypoints a color sits behind red, walking backward around the lap:
+    /// red is 0, violet 1, blue 2, green 3, yellow 4 and orange 5.
+    private static func stepsBehindRed(_ color: Int) -> Int {
+        (lap - color) % lap
+    }
+
     /// Always taking the farthest remaining color means staying put until a color
     /// runs out, then dropping back to the nearest one behind. That is one backward
     /// lap from red: every red, then violet, blue, green, yellow and orange.
     func part2() async -> Int {
-        func stepsBehindRed(_ color: Int) -> Int { (Self.lap - color) % Self.lap }
-        return Self.distance(of: program.sorted { stepsBehindRed($0) < stepsBehindRed($1) })
+        let backwardLap = program.sorted { first, second in
+            Self.stepsBehindRed(first) < Self.stepsBehindRed(second)
+        }
+        return Self.distance(of: backwardLap)
     }
 }
