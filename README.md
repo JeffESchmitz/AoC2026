@@ -15,13 +15,13 @@ This repo was generated from gereon's [AoCTemplate](https://codeberg.org/gereon/
 ## ⭐ 2026 Progress
 
 ```
-█░░░░░░░░░░░░░░░░░░░░░░░░  Stars (2/50)
+██░░░░░░░░░░░░░░░░░░░░░░░  Stars (4/50)
 ```
 
 | Day | Title | Stars | Key Technique |
 |----:|-------|:-----:|---------------|
 | [1](Sources/Day01.swift) | [Dusty Shed](https://adventofcode.com/2026/day/1) | ⭐⭐ | Frequency count, sort, take three from either end |
-| [2](Sources/Day02.swift) | [Day 2](https://adventofcode.com/2026/day/2) | | |
+| [2](Sources/Day02.swift) | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | ⭐⭐ | Modular hop distance; greedy pick from color counts |
 | [3](Sources/Day03.swift) | [Day 3](https://adventofcode.com/2026/day/3) | | |
 | [4](Sources/Day04.swift) | [Day 4](https://adventofcode.com/2026/day/4) | | |
 | [5](Sources/Day05.swift) | [Day 5](https://adventofcode.com/2026/day/5) | | |
@@ -46,7 +46,7 @@ This repo was generated from gereon's [AoCTemplate](https://codeberg.org/gereon/
 | [24](Sources/Day24.swift) | [Day 24](https://adventofcode.com/2026/day/24) | | |
 | [25](Sources/Day25.swift) | [Day 25](https://adventofcode.com/2026/day/25) | | |
 
-**Total: 2/50 stars** ⭐ 🎄
+**Total: 4/50 stars** ⭐ 🎄
 
 ## 📚 Problem-solving toolkit
 
