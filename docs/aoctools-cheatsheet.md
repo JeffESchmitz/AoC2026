@@ -45,7 +45,3 @@ Import `AoCTools` to use these APIs. This table describes signatures and behavio
 - Do not assume `Collections`, `Algorithms`, or `Parsing` are directly available because another year's project used them. This target declares only AoCTools; explicitly review package dependencies before introducing a new import.
 
 For algorithm selection, return to [problem-solving](problem-solving.md).
-
-## Provenance
-
-Adapted from AoCTools-Cheatsheet.md at AoC2025 commit `e277e770319fcdd342f178e44cc37f06ae644c58`. These are curated adaptations not synchronized copies. The original documents retain the longer worked examples and historical context.

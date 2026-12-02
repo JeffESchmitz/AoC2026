@@ -58,9 +58,3 @@ Separate three kinds of learning:
 Adjust support to demonstrated understanding rather than assigning mastery by calendar day. Learning mode, direct help, and a mixture are all valid choices; none promises a particular solve time or number of stars.
 
 When recording learning, separate what the learner discovered from suggestions still unverified. Never invent successful tests, puzzle answers, completion, or performance results. Follow the repository Git policy even after a puzzle is solved.
-
-## Provenance
-
-Adapted from AOC-PUZZLE-TEACHER.md at AoC2025 commit `e277e770319fcdd342f178e44cc37f06ae644c58`. These are curated adaptations not synchronized copies. The original documents retain the longer worked examples and historical context.
-
-Expanded after reviewing the identical AoC2024 guide and both years' learning notes.

@@ -8,4 +8,4 @@ Use the [note template](TEMPLATE.md) when useful. Write what actually happened, 
 | --- | --- |
 | [1 · Dusty Shed](day01.md) | "Most common" or "least common" means count, then rank. A "top N" choice needs a sort before the select. |
 
-For recall, choose one completed lesson and try a small variation from [practice sessions](../practice.md). The [documentation map](../README.md) points to coaching, debugging, prompts, and historical sources.
+For recall, choose one completed lesson and try a small variation from [practice sessions](../practice.md). The [documentation map](../README.md) points to coaching, debugging, and prompts.

@@ -44,7 +44,3 @@ For this repository, `./run 4` uses release mode while `swift run AdventOfCode 4
 ## Keep a useful failure note
 
 Record: the mistaken assumption, the smallest counterexample, the first wrong state, the correction, and the command/result that verified it. Separate observations from explanations still being tested. Use the [learning template](learnings/TEMPLATE.md) when there is a lesson worth keeping.
-
-## Sources
-
-Adapted from debugging sections in both years' learning trackers and day notes, especially AoC2024's state/indexing notes and AoC2025's measured-refactoring notes. Historical timings are not benchmarks for AoC2026.

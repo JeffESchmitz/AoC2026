@@ -89,7 +89,3 @@ Record the stage you demonstrated and the help you used. Avoid marking a topic â
 ## Copy-paste coaching prompt
 
 > Use docs/practice.md. Give me one small exercise on [skill] using a toy example or a puzzle I've already completed. Ask me to predict and explain before coding. Offer one hint at a time, wait for my answer, and don't reveal a future AoC solution. At the end, suggest a small variation for later recall.
-
-## Sources
-
-Exercises are new toy variations adapted from the practice, reflection, and teaching ideas in both years' learning trackers and `AOC-PUZZLE-TEACHER.md`. Historical answers and worked puzzle solutions are not copied into these exercises.

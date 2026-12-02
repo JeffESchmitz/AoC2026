@@ -34,7 +34,3 @@ For first use, start with [quick start](../QUICKSTART.md). The [documentation ma
 - [ ] Record: **part/status**, **problem cues**, **representation/invariant**, **approach and complexity**, **failed idea or bug**, **checks actually run**, and **what to recognize next time**. Keep private inputs out. Distinguish verified completion from a hypothesis.
 - [ ] Update README progress only for confirmed completion. Review the diff for unrelated changes or private data.
 - [ ] Commit/push only when explicitly requested, following [AGENTS.md](../AGENTS.md).
-
-## Provenance
-
-Adapted from CHECKLIST.md, AOC-AGENT-QUICK-START.md at AoC2025 commit `e277e770319fcdd342f178e44cc37f06ae644c58`. These are curated adaptations not synchronized copies. The original documents retain the longer worked examples and historical context.

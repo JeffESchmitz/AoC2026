@@ -33,7 +33,3 @@ Start with the page that matches what you need. These guides support one assista
 5. Later, retry a small variation without looking at the implementation.
 
 The older “analyzer,” “data structure advisor,” and “edge case hunter” roles are useful review perspectives. One assistant can use them sequentially. Repository instructions in [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md) govern the work, including Git policy and spoiler boundaries.
-
-## Sources
-
-Navigation adapted from the shared `AGENT-SYSTEM-MAP.md` and `AOC-AGENT-SYSTEM-README.md` in AoC2024 and AoC2025. Historical worked solutions stay in their original repositories.

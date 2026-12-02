@@ -51,9 +51,3 @@ Replace the brackets with the current day, part, and your own observations. Thes
 > Summarize what we actually learned today: problem cues, chosen representation, invariant, approach, complexity, failed ideas, and verified checks. Draft docs/learnings/day[NN].md in my voice. Separate verified results from open questions; do not include private puzzle input or claim unearned stars. Do not commit or push.
 
 Use the [note template](learnings/TEMPLATE.md) if a starting structure helps. For navigation see the [learning guide](README.md).
-
-## Provenance
-
-Adapted from AOC-AGENT-PROMPTS.md at AoC2025 commit `e277e770319fcdd342f178e44cc37f06ae644c58`. These are curated adaptations not synchronized copies. The original documents retain the longer worked examples and historical context.
-
-Expanded using the shared agent-stack review perspectives and both years' day-note lessons.
