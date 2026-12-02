@@ -5,10 +5,10 @@
 ![macOS 26+](https://img.shields.io/badge/macOS-26%2B-000000?logo=apple&logoColor=white)
 
 <p align="center">
-  <img src="assets/banner.svg" alt="ASCII art: a decorated tree under a starry sky, Advent of Code 2026" width="700">
+  <img src="assets/banner.svg" alt="ASCII art: a steam locomotive pulls a Christmas carriage along an old rail line under a starry sky, Advent of Code 2026" width="700">
 </p>
 
-My [AoC 2026](https://adventofcode.com/2026) solutions in Swift. The story begins on December 1.
+My [AoC 2026](https://adventofcode.com/2026) solutions in Swift. Storms have grounded the North Pole's planes, so the Elves dust off a forgotten Christmas train and send you along an old rail network to bring back supplies by December 12.
 
 This repo was generated from gereon's [AoCTemplate](https://codeberg.org/gereon/AoCTemplate), with minor modifications to fit my working style (see [Changes from the template](#-changes-from-the-template)). Its tooling and coaching docs carry over from my [AoC2023](https://github.com/JeffESchmitz/AoC2023) warm-up.
 
