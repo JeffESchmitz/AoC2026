@@ -9,52 +9,34 @@ import AoCTools
 final class Day02: AdventOfCodeDay {
     let title = "Fulminating Farmland"
 
-    /// The waypoint colors in track order. A color's index is its position in the cycle.
-    private static let cycle = Array("roygbv")
+    /// The waypoint colors in track order. A color's index is its place in the lap.
+    private static let colors = Array("roygbv")
+    private static let lap = colors.count
 
-    /// The program as cycle positions, 0 (red) through 5 (violet).
+    /// The program as lap positions, 0 (red) through 5 (violet).
     private let program: [Int]
 
     init(input: String) {
-        program = input.compactMap { Self.cycle.firstIndex(of: $0) }
+        program = input.compactMap(Self.colors.firstIndex(of:))
     }
 
-    /// Steps from a waypoint of color `from` to the next waypoint of color `to`.
-    /// Always 1...6: the same color means a full lap, never 0.
-    private static func hop(from: Int, to: Int) -> Int {
-        (to - from + 5) % cycle.count + 1
+    /// Total distance for a route that starts on red. Each hop is 1...6 waypoints:
+    /// the same color again is a full lap, never 0.
+    private static func distance(of route: [Int]) -> Int {
+        zip([0] + route, route)
+            .map { from, to in (to - from + lap - 1) % lap + 1 }
+            .sum()
     }
 
     func part1() async -> Int {
-        var color = 0 // the robot starts on red
-        var distance = 0
-        for next in program {
-            distance += Self.hop(from: color, to: next)
-            color = next
-        }
-        return distance
+        Self.distance(of: program)
     }
 
-    /// Rearranges the program greedily: before each move, use whichever remaining
-    /// color takes the robot farthest. Only the count of each color matters.
+    /// Always taking the farthest remaining color means staying put until a color
+    /// runs out, then dropping back to the nearest one behind. That is one backward
+    /// lap from red: every red, then violet, blue, green, yellow and orange.
     func part2() async -> Int {
-        var remaining = Array(repeating: 0, count: Self.cycle.count)
-        for next in program {
-            remaining[next] += 1
-        }
-
-        var color = 0 // the robot starts on red
-        var distance = 0
-        for _ in program {
-            // From `color`, the farthest move is the same color (6), then the one
-            // just behind it (5), and so on. Step back until a color is left.
-            let next = (0..<Self.cycle.count)
-                .map { (color - $0 + Self.cycle.count) % Self.cycle.count }
-                .first { remaining[$0] > 0 }!
-            remaining[next] -= 1
-            distance += Self.hop(from: color, to: next)
-            color = next
-        }
-        return distance
+        func stepsBehindRed(_ color: Int) -> Int { (Self.lap - color) % Self.lap }
+        return Self.distance(of: program.sorted { stepsBehindRed($0) < stepsBehindRed($1) })
     }
 }
