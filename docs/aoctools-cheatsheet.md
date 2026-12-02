@@ -48,4 +48,4 @@ For algorithm selection, return to [problem-solving](problem-solving.md).
 
 ## Provenance
 
-Adapted from [AoCTools-Cheatsheet.md](https://github.com/JeffESchmitz/AoC2025/blob/e277e770319fcdd342f178e44cc37f06ae644c58/AoCTools-Cheatsheet.md) at AoC2025 commit `e277e770319fcdd342f178e44cc37f06ae644c58`. These are curated adaptations, carried over from AoC2023, not synchronized copies. The original documents retain the longer worked examples and historical context.
+Adapted from AoCTools-Cheatsheet.md at AoC2025 commit `e277e770319fcdd342f178e44cc37f06ae644c58`. These are curated adaptations not synchronized copies. The original documents retain the longer worked examples and historical context.

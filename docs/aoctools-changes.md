@@ -2,7 +2,7 @@
 
 Changes we would like in [AoCTools](https://codeberg.org/gereon/AoCTools), with the evidence for each one. This page is a record of advice only. Nothing here has been applied to AoCTools or to this repository’s dependency.
 
-Carried over from AoC2023, where this work was done. “Day 4” below means AoC 2023 Day 4, and the step 2 to-do is shared with AoC2023’s copy of this page.
+The measurements below were taken on an earlier year’s Day 4 input.
 
 Checked against AoCTools **0.1.11**, the pinned version and the newest tag, and against `main` at `1e7804d` (2026-10-23).
 

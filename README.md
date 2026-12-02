@@ -10,7 +10,7 @@
 
 My [AoC 2026](https://adventofcode.com/2026) solutions in Swift. Storms have grounded the North Pole's planes, so the Elves dust off a forgotten Christmas train and send you along an old rail network to bring back supplies by December 12.
 
-This repo was generated from gereon's [AoCTemplate](https://codeberg.org/gereon/AoCTemplate), with minor modifications to fit my working style (see [Changes from the template](#-changes-from-the-template)). Its tooling and coaching docs carry over from my [AoC2023](https://github.com/JeffESchmitz/AoC2023) warm-up.
+This repo was generated from gereon's [AoCTemplate](https://codeberg.org/gereon/AoCTemplate), with minor modifications to fit my working style (see [Changes from the template](#-changes-from-the-template)).
 
 ## ⭐ 2026 Progress
 
@@ -61,7 +61,7 @@ Start with the [quick start](QUICKSTART.md) for commands or the [learning and co
 - [Practice sessions](docs/practice.md): short exercises and variations to build independent recall.
 - [Debugging guide](docs/debugging.md): small counterexamples, traces, and fair performance comparisons.
 
-The [2026 learning log](docs/learnings/README.md) collects reusable patterns, Swift techniques, and testing lessons from this year's puzzles. Earlier lessons live in [AoC2023's learning log](https://github.com/JeffESchmitz/AoC2023/blob/main/docs/learnings/README.md).
+The [2026 learning log](docs/learnings/README.md) collects reusable patterns, Swift techniques, and testing lessons from this year's puzzles.
 
 ## 🧝 Daily workflow
 
@@ -117,8 +117,8 @@ The code relies on gereon's [AoCTools](https://codeberg.org/gereon/AoCTools) pac
 - **Honest tests.** Tests skip until their data exists, and expected answers start as `nil` instead of `0`, so placeholder code can't pass.
 - **Safer input downloads.** `input.sh` validates the day, only defaults to today in December, and leaves existing input untouched when a download fails. It identifies itself with this repo's URL.
 - **Dependencies.** AoCTools comes from Codeberg, pinned to 0.1.x, which needs macOS 26. `Package.resolved` isn't committed.
-- **All 25 days** are generated, as in AoC2023. Since 2025, Advent of Code [runs 12 days](https://adventofcode.com/2026/about), ending mid-December; unused days simply stay empty.
-- **Shared helper.** `fastIntegers()`, a faster regex-free alternative to AoCTools' `integers()`, carries over from AoC2023; see [AoCTools changes](docs/aoctools-changes.md).
+- **All 25 days** are generated. Since 2025, Advent of Code [runs 12 days](https://adventofcode.com/2026/about), ending mid-December; unused days simply stay empty.
+- **Shared helper.** `fastIntegers()`, a faster regex-free alternative to AoCTools' `integers()`, is included; see [AoCTools changes](docs/aoctools-changes.md).
 
 ## 📜 License
 

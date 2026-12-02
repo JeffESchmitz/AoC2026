@@ -4,7 +4,7 @@ Start with a specific mismatch: input, expected result, actual result, and the c
 
 ## Find the first wrong state
 
-1. **Check the test data.** Compare the public example, parameters, and expected result with the requested part. A transcription error can look like an algorithm bug; AoC2023's [Day 4 note](https://github.com/JeffESchmitz/AoC2023/blob/c7fa79e6454e264c13e36493eb3b0083416860d3/docs/learnings/day04.md) records a real example.
+1. **Check the test data.** Compare the public example, parameters, and expected result with the requested part. A transcription error can look like an algorithm bug.
 2. **Shrink the case.** Remove records or simplify values while preserving the failure. Distinguish valid edge cases from malformed input the puzzle never permits.
 3. **Predict a trace.** Write expected intermediate states before adding logging or using a debugger.
 4. **Compare the trace with execution.** Find the first divergence rather than guessing from the final answer.
@@ -47,4 +47,4 @@ Record: the mistaken assumption, the smallest counterexample, the first wrong st
 
 ## Sources
 
-Adapted from debugging sections in both years' learning trackers and day notes, especially AoC2024's state/indexing notes and AoC2025's measured-refactoring notes. See AoC2023's [adoption notes](https://github.com/JeffESchmitz/AoC2023/blob/c7fa79e6454e264c13e36493eb3b0083416860d3/docs/adoption-notes.md). Historical timings are not benchmarks for AoC2026.
+Adapted from debugging sections in both years' learning trackers and day notes, especially AoC2024's state/indexing notes and AoC2025's measured-refactoring notes. Historical timings are not benchmarks for AoC2026.

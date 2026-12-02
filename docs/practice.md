@@ -92,4 +92,4 @@ Record the stage you demonstrated and the help you used. Avoid marking a topic â
 
 ## Sources
 
-Exercises are new toy variations adapted from the practice, reflection, and teaching ideas in both years' learning trackers and `AOC-PUZZLE-TEACHER.md`. See AoC2023's [adoption notes](https://github.com/JeffESchmitz/AoC2023/blob/c7fa79e6454e264c13e36493eb3b0083416860d3/docs/adoption-notes.md). Historical answers and worked puzzle solutions are not copied into these exercises.
+Exercises are new toy variations adapted from the practice, reflection, and teaching ideas in both years' learning trackers and `AOC-PUZZLE-TEACHER.md`. Historical answers and worked puzzle solutions are not copied into these exercises.

@@ -15,7 +15,6 @@ Start with the page that matches what you need. These guides support one assista
 | Discover a library helper | [AoCTools reference](aoctools-cheatsheet.md) | APIs checked against the resolved dependency |
 | Track library improvements | [AoCTools changes](aoctools-changes.md) | Measured proposals and where to make them |
 | Remember what I learned | [Learning log](learnings/README.md) | Actual day notes and a reusable template |
-| See what came from earlier years | [AoC2023 adoption notes](https://github.com/JeffESchmitz/AoC2023/blob/c7fa79e6454e264c13e36493eb3b0083416860d3/docs/adoption-notes.md) | Source inventory and adaptation decisions |
 
 ## Choose the amount of help
 
@@ -37,4 +36,4 @@ The older “analyzer,” “data structure advisor,” and “edge case hunter�
 
 ## Sources
 
-Navigation adapted from the shared `AGENT-SYSTEM-MAP.md` and `AOC-AGENT-SYSTEM-README.md` in AoC2024 and AoC2025. See AoC2023's [adoption notes](https://github.com/JeffESchmitz/AoC2023/blob/c7fa79e6454e264c13e36493eb3b0083416860d3/docs/adoption-notes.md) for the reviewed revisions. Historical worked solutions stay in their original repositories.
+Navigation adapted from the shared `AGENT-SYSTEM-MAP.md` and `AOC-AGENT-SYSTEM-README.md` in AoC2024 and AoC2025. Historical worked solutions stay in their original repositories.

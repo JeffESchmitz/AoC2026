@@ -37,4 +37,4 @@ For first use, start with [quick start](../QUICKSTART.md). The [documentation ma
 
 ## Provenance
 
-Adapted from [CHECKLIST.md](https://github.com/JeffESchmitz/AoC2025/blob/e277e770319fcdd342f178e44cc37f06ae644c58/CHECKLIST.md), [AOC-AGENT-QUICK-START.md](https://github.com/JeffESchmitz/AoC2025/blob/e277e770319fcdd342f178e44cc37f06ae644c58/AOC-AGENT-QUICK-START.md) at AoC2025 commit `e277e770319fcdd342f178e44cc37f06ae644c58`. These are curated adaptations, carried over from AoC2023, not synchronized copies. The original documents retain the longer worked examples and historical context.
+Adapted from CHECKLIST.md, AOC-AGENT-QUICK-START.md at AoC2025 commit `e277e770319fcdd342f178e44cc37f06ae644c58`. These are curated adaptations not synchronized copies. The original documents retain the longer worked examples and historical context.

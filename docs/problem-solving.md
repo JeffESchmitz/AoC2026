@@ -64,6 +64,6 @@ For guided help see [puzzle teacher](puzzle-teacher.md); for reusable requests s
 
 ## Provenance
 
-Adapted from [TwelveDaysOfCode-2025-Learnings.md](https://github.com/JeffESchmitz/AoC2025/blob/e277e770319fcdd342f178e44cc37f06ae644c58/TwelveDaysOfCode-2025-Learnings.md), [AOC-AGENT-QUICK-START.md](https://github.com/JeffESchmitz/AoC2025/blob/e277e770319fcdd342f178e44cc37f06ae644c58/AOC-AGENT-QUICK-START.md) at AoC2025 commit `e277e770319fcdd342f178e44cc37f06ae644c58`. These are curated adaptations, carried over from AoC2023, not synchronized copies. The original documents retain the longer worked examples and historical context.
+Adapted from TwelveDaysOfCode-2025-Learnings.md, AOC-AGENT-QUICK-START.md at AoC2025 commit `e277e770319fcdd342f178e44cc37f06ae644c58`. These are curated adaptations not synchronized copies. The original documents retain the longer worked examples and historical context.
 
-Expanded with representation, counting, and reuse lessons from both years' day notes; see AoC2023's [adoption notes](https://github.com/JeffESchmitz/AoC2023/blob/c7fa79e6454e264c13e36493eb3b0083416860d3/docs/adoption-notes.md).
+Expanded with representation, counting, and reuse lessons from both years' day notes.

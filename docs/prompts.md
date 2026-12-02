@@ -54,6 +54,6 @@ Use the [note template](learnings/TEMPLATE.md) if a starting structure helps. Fo
 
 ## Provenance
 
-Adapted from [AOC-AGENT-PROMPTS.md](https://github.com/JeffESchmitz/AoC2025/blob/e277e770319fcdd342f178e44cc37f06ae644c58/AOC-AGENT-PROMPTS.md) at AoC2025 commit `e277e770319fcdd342f178e44cc37f06ae644c58`. These are curated adaptations, carried over from AoC2023, not synchronized copies. The original documents retain the longer worked examples and historical context.
+Adapted from AOC-AGENT-PROMPTS.md at AoC2025 commit `e277e770319fcdd342f178e44cc37f06ae644c58`. These are curated adaptations not synchronized copies. The original documents retain the longer worked examples and historical context.
 
-Expanded using the shared agent-stack review perspectives and both years' day-note lessons; see AoC2023's [adoption notes](https://github.com/JeffESchmitz/AoC2023/blob/c7fa79e6454e264c13e36493eb3b0083416860d3/docs/adoption-notes.md).
+Expanded using the shared agent-stack review perspectives and both years' day-note lessons.

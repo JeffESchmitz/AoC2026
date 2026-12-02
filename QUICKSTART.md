@@ -48,7 +48,7 @@ This turns on the git hooks that block any commit or push containing puzzle inpu
 
 ## Try tests that need no puzzle input
 
-Day 1 is solved, and its example tests run on the public example alone. So do the tests for `fastIntegers()`, the helper carried over from AoC2023:
+Day 1 is solved, and its example tests run on the public example alone. So do the tests for `fastIntegers()`, the shared helper:
 
 ```sh
 swift test --filter AoCTests.Day01Tests --skip '_solution'
@@ -89,4 +89,4 @@ Use [Coach mode](docs/coach.md) for the working loop, [prompts](docs/prompts.md)
 
 ## Sources
 
-Adapted from AoC2025's [QUICKSTART.md](https://github.com/JeffESchmitz/AoC2025/blob/e277e770319fcdd342f178e44cc37f06ae644c58/QUICKSTART.md) and [CHECKLIST.md](https://github.com/JeffESchmitz/AoC2025/blob/e277e770319fcdd342f178e44cc37f06ae644c58/CHECKLIST.md). Commands and paths were checked against this repository. See the AoC2023's [adoption notes](https://github.com/JeffESchmitz/AoC2023/blob/c7fa79e6454e264c13e36493eb3b0083416860d3/docs/adoption-notes.md) for the complete review.
+Adapted from AoC2025's QUICKSTART.md and CHECKLIST.md. Commands and paths were checked against this repository.
