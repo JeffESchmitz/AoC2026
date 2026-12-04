@@ -9,53 +9,76 @@ import AoCTools
 final class Day04: AdventOfCodeDay {
     let title = "Perilous Pier"
 
-    /// Each barcode as an array of colors; "?" means unreadable.
-    private let barcodes: [[Character]]
+    /// One barcode per line of the document.
+    private let barcodes: [Barcode]
 
     init(input: String) {
         barcodes = input
             .lines
-            .map(Array.init)
+            .map { line in
+                Barcode(spots: Array(line))
+            }
     }
 
-    /// Is there an instruction list of this length that prints the barcode?
-    ///
-    /// Treat the list as unknowns A, B, C... The printer repeats them, so the
-    /// unknown over spot `i` is number `i % length`. Each visible letter is an
-    /// equation such as "A = o". A "?" gives no equation. A list exists unless
-    /// some unknown is told to be two different colors.
-    private static func hasList(ofLength length: Int, for barcode: [Character]) -> Bool {
-        // Notes on the unknowns. They all start blank: A = nil, B = nil, ...
-        var unknowns = [Character?](repeating: nil, count: length)
+    /// A row of spots to print. Each spot holds a color letter, or "?" where the
+    /// color can't be read.
+    private struct Barcode {
+        private static let unreadable: Character = "?"
 
-        for (spot, letter) in barcode.enumerated() where letter != "?" {
-            let unknown = spot % length
-            if let color = unknowns[unknown], color != letter {
-                return false  // contradiction, such as D = v and D = y
+        let spots: [Character]
+
+        /// Whether some instruction list of this length prints the barcode.
+        ///
+        /// Treat the list as unknowns A, B, C... The printer repeats them, so the
+        /// unknown that prints spot `i` is number `i % length`. Each readable spot
+        /// is an equation such as "A = o". An unreadable spot gives no equation.
+        /// A list exists unless some unknown is told to be two different colors.
+        private func canBePrinted(byListOfLength length: Int) -> Bool {
+            // Notes on the unknowns. They all start blank: A = nil, B = nil, ...
+            var colorOfUnknown = [Character?](repeating: nil, count: length)
+
+            for (spot, color) in spots.enumerated() where color != Self.unreadable {
+                let unknown = spot % length
+                switch colorOfUnknown[unknown] {
+                case nil:
+                    colorOfUnknown[unknown] = color  // a new equation, such as A = o
+                case color:
+                    continue  // the same equation again
+                default:
+                    return false  // a contradiction, such as D = v and D = y
+                }
             }
-            unknowns[unknown] = letter  // write down the equation, such as A = o
+            return true  // no contradictions, so a list exists
         }
-        return true  // no contradictions, so a list exists
-    }
 
-    /// The smallest list length that has a solution. A list as long as the
-    /// barcode always has one, so the search always ends.
-    private static func cost(of barcode: [Character]) -> Int {
-        (1...barcode.count)
-            .first { length in
-                hasList(ofLength: length, for: barcode)
+        /// The length of the shortest instruction list that prints the barcode.
+        ///
+        /// A list as long as the barcode always works, because each unknown then
+        /// prints a single spot. So only the shorter lengths need trying.
+        ///
+        /// - Complexity: O(*n*²) for *n* spots, when no short list works.
+        var fewestInstructions: Int {
+            guard !spots.isEmpty else {
+                return 0  // nothing to print
             }
-            ?? barcode.count
+            let shorterLength = (1..<spots.count)
+                .first { length in
+                    canBePrinted(byListOfLength: length)
+                }
+            return shorterLength ?? spots.count
+        }
     }
 
     func part1() async -> Int {
         barcodes
-            .map(Self.cost)
+            .map(\.fewestInstructions)
             .sum()
     }
 
     /// The line breaks were a mistake: the whole document is one long barcode.
     func part2() async -> Int {
-        Self.cost(of: barcodes.flatMap(\.self))
+        let everySpot = barcodes.flatMap(\.spots)
+        let wholeDocument = Barcode(spots: everySpot)
+        return wholeDocument.fewestInstructions
     }
 }
