@@ -8,5 +8,6 @@ Use the [note template](TEMPLATE.md) when useful. Write what actually happened, 
 | --- | --- |
 | [1 · Dusty Shed](day01.md) | "Most common" or "least common" means count, then rank. A "top N" choice needs a sort before the select. |
 | [2 · Fulminating Farmland](day02.md) | Positions on a ring mean modular arithmetic; shift before the `%` when a full lap must not count as zero. Trace a greedy rule on a tiny case, because it may just be a sort. |
+| [3 · Foggy Forest](day03.md) | For shapes at any rotation, a pair of points is one side and a quarter turn gives the rest. Keep one side direction so each shape counts once, and check whether Part 1 is a filter on Part 2. |
 
 For recall, choose one completed lesson and try a small variation from [practice sessions](../practice.md). The [documentation map](../README.md) points to coaching, debugging, and prompts.
