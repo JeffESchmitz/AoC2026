@@ -9,38 +9,35 @@ import AoCTools
 final class Day03: AdventOfCodeDay {
     let title = "Foggy Forest"
 
-    /// The map: `true` is a tree, `false` is ground. x is the column, y is the row.
-    private let grid: Grid<Bool>
+    private let trees: Set<Point>
 
     init(input: String) {
-        grid = Grid<Bool>.parse(input)
+        trees = Set(Grid<Bool>.parse(input).points.filter(\.value).keys)
     }
 
-    /// Off-map positions are missing from the dictionary, so they count as "no tree".
-    private func hasTree(at point: Point) -> Bool {
-        grid.points[point] == true
-    }
-
-    /// How many squares have their top-left corner on this tree. A square is fixed
-    /// by its top-left corner and side length, so trying every side that still fits
-    /// on the map counts each square exactly once.
-    private func squares(withTopLeft corner: Point) -> Int {
-        let longestSide = min(grid.maxX - corner.x, grid.maxY - corner.y)
-        return stride(from: 1, through: longestSide, by: 1).count { side in
-            hasTree(at: corner + Point(side, 0))
-                && hasTree(at: corner + Point(0, side))
-                && hasTree(at: corner + Point(side, side))
-        }
-    }
-
-    func part1() async -> Int {
-        grid.points
-            .filter { _, isTree in isTree }
-            .map { corner, _ in squares(withTopLeft: corner) }
+    /// Counts squares from pairs of trees. A pair is one side, `corner` to `next`, and
+    /// the other two corners are that side turned a quarter. Around a square the four
+    /// sides point four different ways and exactly one has x > 0 and y >= 0, so keeping
+    /// only sides like that counts each square once.
+    private func squares(countingSide isCounted: (Point) -> Bool) -> Int {
+        trees
+            .map { corner in
+                trees.count { next in
+                    let side = next - corner
+                    let turn = side.rotated(by: 90)
+                    return isCounted(side) && trees.contains(corner + turn) && trees.contains(next + turn)
+                }
+            }
             .sum()
     }
 
+    /// Grid-aligned squares, each counted by its top side.
+    func part1() async -> Int {
+        squares { side in side.x > 0 && side.y == 0 }
+    }
+
+    /// Squares at any rotation.
     func part2() async -> Int {
-        0
+        squares { side in side.x > 0 && side.y >= 0 }
     }
 }
