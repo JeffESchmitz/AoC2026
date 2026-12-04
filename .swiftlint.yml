@@ -42,3 +42,12 @@ custom_rules:
     regex: '\bfunc\b[^\n{]*\{[^\n]*\}[ \t]*$'
     message: "Put the function body on its own lines."
     severity: warning
+
+  # A closure that names its parameters gets its body on its own lines, so the
+  # parameter list and the work read as separate steps. This is a text match on
+  # `{ name in code` only. It cannot check that each condition has a name.
+  one_line_closure_body:
+    name: "One-line closure body"
+    regex: '\{[ \t]*[\w, \t()]+[ \t]in[ \t]+\S'
+    message: "Put the closure body on its own lines, and name each condition."
+    severity: warning

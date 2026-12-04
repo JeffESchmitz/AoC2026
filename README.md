@@ -15,14 +15,14 @@ This repo was generated from gereon's [AoCTemplate](https://codeberg.org/gereon/
 ## ⭐ 2026 Progress
 
 ```
-██░░░░░░░░░░░░░░░░░░░░░░░  Stars (4/50)
+███░░░░░░░░░░░░░░░░░░░░░░  Stars (6/50)
 ```
 
 | Day | Title | Stars | Key Technique |
 |----:|-------|:-----:|---------------|
 | [1](Sources/Day01.swift) | [Dusty Shed](https://adventofcode.com/2026/day/1) | ⭐⭐ | Frequency count, sort, take three from either end |
 | [2](Sources/Day02.swift) | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | ⭐⭐ | Modular hop distance; greedy pick from color counts |
-| [3](Sources/Day03.swift) | [Day 3](https://adventofcode.com/2026/day/3) | | |
+| [3](Sources/Day03.swift) | [Foggy Forest](https://adventofcode.com/2026/day/3) | ⭐⭐ | Tree pairs as square sides; a quarter turn finds the other corners |
 | [4](Sources/Day04.swift) | [Day 4](https://adventofcode.com/2026/day/4) | | |
 | [5](Sources/Day05.swift) | [Day 5](https://adventofcode.com/2026/day/5) | | |
 | [6](Sources/Day06.swift) | [Day 6](https://adventofcode.com/2026/day/6) | | |
