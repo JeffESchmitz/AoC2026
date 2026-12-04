@@ -24,7 +24,10 @@ final class Day02: AdventOfCodeDay {
     /// the same color again is a full lap, never 0.
     private static func distance(of route: [Int]) -> Int {
         zip([0] + route, route)
-            .map { from, to in (to - from + lap - 1) % lap + 1 }
+            .map { from, to in
+                let stepsAfterTheFirst = (to - from + lap - 1) % lap
+                return stepsAfterTheFirst + 1
+            }
             .sum()
     }
 

@@ -14,7 +14,9 @@ final class Day01: AdventOfCodeDay {
 
     init(input: String) {
         idsByFrequency = Dictionary(grouping: input.fastIntegers(), by: \.self)
-            .map { id, occurrences in Tally(id: id, count: occurrences.count) }
+            .map { id, occurrences in
+                Tally(id: id, count: occurrences.count)
+            }
             .sorted()
             .map(\.id)
     }
@@ -30,10 +32,14 @@ final class Day01: AdventOfCodeDay {
     }
 
     func part1() async -> Int {
-        idsByFrequency.suffix(3).reduce(1, *)
+        idsByFrequency
+            .suffix(3)
+            .product()
     }
 
     func part2() async -> Int {
-        idsByFrequency.prefix(3).reduce(1, *)
+        idsByFrequency
+            .prefix(3)
+            .product()
     }
 }

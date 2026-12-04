@@ -12,7 +12,13 @@ final class Day03: AdventOfCodeDay {
     private let trees: Set<Point>
 
     init(input: String) {
-        trees = Set(Grid<Bool>.parse(input).points.filter(\.value).keys)
+        trees = Set(
+            Grid<Bool>
+                .parse(input)
+                .points
+                .filter(\.value)
+                .keys
+        )
     }
 
     /// Counts squares from pairs of trees. A pair is one side, `corner` to `next`, and
@@ -24,8 +30,13 @@ final class Day03: AdventOfCodeDay {
             .map { corner in
                 trees.count { next in
                     let side = next - corner
+                    guard isCounted(side) else {
+                        return false
+                    }
                     let turn = side.rotated(by: 90)
-                    return isCounted(side) && trees.contains(corner + turn) && trees.contains(next + turn)
+                    let hasThirdCorner = trees.contains(corner + turn)
+                    let hasFourthCorner = trees.contains(next + turn)
+                    return hasThirdCorner && hasFourthCorner
                 }
             }
             .sum()
@@ -33,11 +44,19 @@ final class Day03: AdventOfCodeDay {
 
     /// Grid-aligned squares, each counted by its top side.
     func part1() async -> Int {
-        squares { side in side.x > 0 && side.y == 0 }
+        squares { side in
+            let pointsRight = side.x > 0
+            let isLevel = side.y == 0
+            return pointsRight && isLevel
+        }
     }
 
     /// Squares at any rotation.
     func part2() async -> Int {
-        squares { side in side.x > 0 && side.y >= 0 }
+        squares { side in
+            let pointsRight = side.x > 0
+            let isLevelOrPointsDown = side.y >= 0
+            return pointsRight && isLevelOrPointsDown
+        }
     }
 }
