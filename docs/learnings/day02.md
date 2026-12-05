@@ -5,39 +5,37 @@
 ## Context and status
 
 - Day 2, Parts 1 and 2, solved on 2026-12-02.
-- Status: personal answers confirmed. The site accepted both.
-- Help used: implementation. I was in a meeting, so I asked for direct explanations and watched Claude write and then refactor both parts. I did not work this one out myself, which is why the retry below matters.
+- Status: personal answers confirmed; both accepted.
 
 ## What made the problem clearer
 
-- Goal and the clue that mattered: the waypoints repeat in the order `roygbv`, the robot starts on red, and each letter of the program sends it forward to the next waypoint of that color. Asking for the color it is already on is a full lap of 6, never 0.
-- Representation and invariant: each color becomes its index in `roygbv`, 0 through 5. The robot's state is one number, its current index. Nothing else about the past matters.
-- Why the approach fits: a hop is `(to - from + 5) % 6 + 1`. Plain `(to - from) % 6` would give 0 for the same color and can go negative in Swift. Shifting by 5 before the `% 6` and adding 1 after it moves the range from 0...5 to 1...6.
-- Part 2 keeps the same letters but lets the robot pick the order: before every move it uses the remaining letter that takes it farthest. Only the count of each color matters, not where the letters sat in the program.
-- Time/space costs: Part 1 is O(n) for n letters. Part 2 is O(n log n) as written because it sorts. The first version counted colors instead and was O(n). Space is O(n) either way.
+- Goal: waypoints repeat as `roygbv` starting on red; each program letter advances to the next matching color, where staying on the current color is a full lap of 6, not 0.
+- State: map colors `r` through `v` to indices `0...5`. The robot's state is just its current index.
+- Hop math: `(to - from + 5) % 6 + 1` avoids 0 on same-color hops and negative remainders in Swift, mapping values from `0...5` to `1...6`.
+- Part 2 rule: pick the remaining letter giving the longest hop at each step. Only color counts matter, not original letter order.
+- Complexity: Part 1 is O(n) time and O(n) space. Part 2 is O(n log n) time as sorted (O(n) in the initial color-counting version) and O(n) space.
 
 ## A mistake or useful alternative
 
-- First shape: Part 1 was a loop with a running position and total. Part 2 kept a count per color and, for every letter, stepped backward from the current color until it found one with letters left.
-- What challenged it: tracing the rule by hand. The farthest hop is always the current color again (6). When that runs out, the next best is the color one step behind (5), then two behind (4). So the robot only ever moves backward, and it empties each color before leaving it.
-- What changed and why: that trace is one backward lap from red: every red, then violet, blue, green, yellow and orange. Part 2 became "sort the program into that order, then measure it with Part 1's distance". Both parts now share one `distance(of:)` built on `zip([0] + route, route)`, which pairs each stop with the one before it.
+- Initial design: Part 1 looped with running position and distance; Part 2 tracked color counts and stepped backward per move for the next available color.
+- Key trace: choosing the farthest remaining hop always prefers the current color (6), then one step back (5), two back (4), and so on—so movement is strictly backward, emptying each color before moving on.
+- Refactor: Part 2 reduces to sorting letters in backward-lap order from red (`r`, `v`, `b`, `g`, `y`, `o`) and passing the route to a shared `distance(of:)` over `zip([0] + route, route)`.
 
-The puzzle's walkthrough total of 32 is for its six-letter example. It is not the personal answer, which comes from running the same rule on the real input.
+The puzzle's walkthrough total of 32 applies to its six-letter example, not the personal answer from the full input.
 
 ## Is the rule actually the best order?
 
-The puzzle gives the rule; it doesn't ask me to prove it finds the longest route. I checked anyway, on 3,000 random programs of up to 7 letters, by trying every ordering: the backward-lap order matched the best one every time. The reason is that every change of color costs as many waypoints as the robot steps backward, and the steps backward have to add up to at least the distance from red to the farthest-back color in the program. One backward lap spends exactly that and no more.
+Unproven by the puzzle prompt, but verified across 3,000 random programs (up to 7 letters) against all permutations: backward-lap order matched the maximum every time. Each color transition costs backward steps at least equal to the distance from red to the farthest-back color used, and a single backward lap hits that bound without extra transitions.
 
 ## Evidence
 
-- `./test 2`: 4 tests in 1 suite passed. The two example tests are parameterized with four puzzle examples each, and the two solution tests use the personal input. No skips.
+- `./test 2`: 4 tests passed with 0 skips (parameterized tests with 4 examples each for Parts 1 and 2, plus 2 input tests).
 - `./lint`: 0 violations.
-- The site accepted both answers, and the refactor gives the same two answers as the first version.
-- Sort versus step-by-step greedy: equal on 20,000 random programs, in a throwaway script that is not in the repo. The all-orderings check above was also a throwaway script.
-- Timings: `./run 2` printed 0.087 ms for Part 1 and 0.075 ms for Part 2 on one release run after the refactor. The loop version printed about 0.02 ms and 0.06 ms on earlier single runs. These are not a benchmark; the only fair reading is that both are far below anything that matters at this input size.
+- Cross-checks: both answers accepted; refactored code matches initial output; sort vs. step-by-step greedy agreed on 20,000 random programs in a throwaway script (not in repo).
+- Timings (`./run 2`, release, single runs, non-benchmark): 0.087 ms (Part 1) and 0.075 ms (Part 2) after refactoring vs. ~0.02 ms and ~0.06 ms for the initial loops—all negligible at this input size.
 
 ## Next time
 
-- Signal I want to recognize: positions on a ring mean modular arithmetic, and "a full lap, not zero" means shift before the `%` and add 1 after. When a greedy rule only looks at what is left, trace it on a tiny case before coding it. The trace may show it is just a sort.
-- Small variation to retry without the old code: write the hop formula from memory for a ring of 12 where the same position counts as 12, then check it on a same-position hop, a one-step hop and a wrap-around hop. Exercise 1 in [practice sessions](../practice.md) is the closest toy version.
-- Open question: is the pipeline version measurably slower than the loops? Exercise 6 in [practice sessions](../practice.md) describes how to measure that fairly. Not measured.
+- Pattern signal: ring positions use modular arithmetic; shift by `N - 1` before `% N` and add `1` after for `1...N` hops. Trace greedy rules on small inputs to spot equivalent sorts.
+- Practice variation: write the `1...12` hop formula from memory and test same-color, +1, and wrap-around cases (`[practice sessions](../practice.md)`, Exercise 1).
+- Open question: is the pipeline refactor measurably slower than loops (`[practice sessions](../practice.md)`, Exercise 6)? Not measured.
