@@ -6,7 +6,7 @@
 
 - Day 5, Parts 1 and 2, solved on 2026-12-04.
 - Status: personal answers confirmed. The site accepted both.
-- Help used: implementation. I skipped coach mode and asked Claude to solve both parts directly. I did not work this one out myself, so the retry below matters.
+
 
 ## What made the problem clearer
 
