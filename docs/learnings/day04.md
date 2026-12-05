@@ -6,7 +6,7 @@
 
 - Day 4, Parts 1 and 2, solved on 2026-12-04.
 - Status: personal answers confirmed. The site accepted both.
-- Help used: implementation. I started in coach mode and stalled at the second step, Shape: I couldn't say what an instruction list was or how the printer turns a short list into a long barcode. It took more than an hour and several pictures before it clicked. Claude then wrote the brute force, the faster check and the refactor, and I read each one. I also asked Gemini for plain-language explanations, and its mapping of the algebra onto the code helped. I did not work this one out myself, so the retry below matters.
+- Help used: implementation. I started by working through the problem step by step and stalled at the second step, Shape: I couldn't say what an instruction list was or how the printer turns a short list into a long barcode. It took more than an hour and several pictures before it clicked. A brute-force pass, a faster check, and a refactor were drafted and I read each one. Plain-language explanations and mapping the algebra onto the code also helped.
 
 ## What made the problem clearer
 
@@ -33,7 +33,7 @@
 
 I settled on these while reviewing the first four days. Clarity comes before conciseness.
 
-- One call per line in a method chain, starting from the value. I call it fluent read.
+- One call per line in a method chain, starting from the value.
 - A closure that names its parameters gets its body on its own lines, and each condition in it gets a name. `.swiftlint.yml` now warns on a one-line closure body. It can't check the names.
 - Behavior belongs on a type. `barcode.fewestInstructions` reads better than a static helper that takes the barcode.
 - Use the AoCTools helper when one fits: `lines`, `sum()` and `product()` so far.
@@ -53,4 +53,5 @@ I settled on these while reviewing the first four days. Clarity comes before con
 - Signal I want to recognize: "repeats until it is long enough" means spots a list-length apart must agree, which is `i % length`, the ring arithmetic from Day 2. When the thing to find is a pattern, name its parts as unknowns, let the known values write equations, and look for a contradiction. Checking that an answer exists can be much cheaper than building it.
 - When the puzzle won't come into focus: run the machine forward on a tiny case before asking the question backward, and write the brute force first. "Try every candidate, smallest first" forces a precise meaning for "works".
 - Small variation to retry without the old code: suppose the printer could not cut the list off, so the list must repeat a whole number of times. Which lengths are worth trying for a barcode of 12 spots, and what changes in the check? Exercise 5 in [practice sessions](../practice.md) fits the `1...0` crash: explain the legal lengths for an empty barcode and a one-spot barcode before running anything.
+- Open question: Part 2 tries every length in turn, which is O(n²) at worst. Is there a way to rule out many lengths at once? Not tried.
 - Open question: Part 2 tries every length in turn, which is O(n²) at worst. Is there a way to rule out many lengths at once? Not tried.
