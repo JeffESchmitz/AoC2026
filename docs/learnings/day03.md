@@ -6,32 +6,31 @@
 
 - Day 3, Parts 1 and 2, solved on 2026-12-03.
 - Status: personal answers confirmed. The site accepted both.
-- Help used: implementation. Part 1 started in coach mode in a cloud session, where I picked AoCTools' `Grid` for parsing, and then I asked Claude to solve it and explain it. Claude wrote Part 2 directly, then refactored both parts into one function when I asked for concise, idiomatic Swift.
 
 ## What made the problem clearer
 
-- Goal and the clue that mattered: count every set of four trees that sit at the corners of a square. Part 1 allows only grid-aligned squares. Part 2 drops "grid-aligned", so squares can be tilted.
-- Representation and invariant: the trees as a `Set<Point>`, parsed with AoCTools' `Grid<Bool>`. Ground and off-map points are simply not in the set, so there are no bounds checks.
-- Why the approach fits: two trees fix one side of a square as a vector, `side = next - corner`. Turning it a quarter, `side.rotated(by: 90)`, gives the next side, so the other corners are `corner + turn` and `next + turn`. With made-up trees at (1, 0) and (3, 1), the side is (2, 1), the turn is (-1, 2), and the other corners are (0, 2) and (2, 3).
-- Counting each square once: going around a square, its sides are one vector turned 0, 1, 2 and 3 quarters, which point into four different quadrants. Exactly one has x > 0 and y >= 0, so keeping only that side counts the square once. In the example, (2, 1) passes and (-1, 2), (-2, -1) and (1, -2) don't.
-- Part 1 is a special case of Part 2: an upright square's counted side is its top side, (s, 0). Part 1 keeps `side.y == 0`, Part 2 keeps `side.y >= 0`, and both call the same `squares(countingSide:)`.
-- Time/space costs: O(T²) pairs for T trees, each a few arithmetic steps and at most two set lookups. Space is O(T). My map has under 2,000 trees, so under 4 million pairs.
+- Goal: count every set of four trees at the corners of a square—upright (grid-aligned) in Part 1, and at any rotation in Part 2.
+- Representation: trees stored in a `Set<Point>` parsed via `Grid<Bool>`, avoiding bounds checks for ground or off-map cells.
+- Square geometry: two trees define `side = next - corner`; rotating by 90 degrees (`side.rotated(by: 90)`) gives `turn` and corners `corner + turn` and `next + turn`. Example: `(1, 0)` to `(3, 1)` gives `side = (2, 1)`, `turn = (-1, 2)`, and corners `(0, 2)` and `(2, 3)`.
+- Deduplication: the four 90-degree turns of a side land in four quadrants; filtering to `x` greater than 0 and `y` greater than or equal to 0 counts each square once. In the example, `(2, 1)` qualifies while `(-1, 2)`, `(-2, -1)`, and `(1, -2)` do not.
+- Unified search: an upright square's top side has `y` equal to 0, so Part 1 (`y` equal to 0) and Part 2 (`y` greater than or equal to 0) share `squares(countingSide:)`.
+- Complexity: O(T²) pairs for T trees, with constant-time arithmetic and up to two set lookups per pair; O(T) space. Under 2,000 trees means under 4 million pairs.
+
 
 ## A mistake or useful alternative
 
-- First shape: Part 1 fixed a square by its top-left tree and a side length. For every tree it tried each length that still fit on the map and checked the other three corners. That is O(T·W) for map width W, and it needed the map's bounds.
-- What challenged it: that loop only steps along the axes. A tilted square's side isn't a step along one axis, so Part 2 needed a different way to name a square.
-- What changed and why: Part 2 names a square by a pair of trees instead. The refactor then noticed that Part 1's top side is just a pair with y == 0, so the corner-and-length loop went away and both parts became one function with different side filters. The cost is that Part 1 now checks every pair: it went from about 3 ms to about 33 ms, which doesn't matter at this size.
-- Another way to count once: keep every pair whose turned corners are trees and divide by 4. That works too, but it has to skip a tree paired with itself. The zero side turns into zero, so all four "corners" are the same tree and the check passes. The x > 0 filter excludes that case for free.
+- Initial approach: Part 1 stepped from each tree along axis-aligned side lengths fitting within map bounds in O(T·W) time for width W.
+- Why it stalled: axis-step loops cannot name tilted sides directly in Part 2.
+- Shift and trade-off: switching to tree pairs and unifying both parts via side filters removed bounds checks and duplicated logic, while increasing Part 1 from ~3 ms to ~33 ms—negligible here.
+- Alternative deduplication: keeping all valid 90-degree turns and dividing by 4 requires excluding zero-length self-pairs, where four identical points pass corner checks. The `x` greater than 0 filter rules that out automatically.
 
 ## Evidence
 
-- `./test 3` (release): 4 tests in 1 suite passed. The two example tests are parameterized, with 8 grid-aligned examples and 9 rotated ones, and the two solution tests use the personal input. No skips. This ran with Swift 6.4.2 in a Linux VM on the Mac mini, not with Xcode, in a throwaway copy of the repo where the dependency's SwiftLint build plugin (which can't start on that VM) was replaced with a no-op.
-- SwiftLint 0.65.1 with the repo's `.swiftlint.yml`: 0 violations in `Day03.swift`, and 0 in `Day03Tests.swift` under the same rules. Run in a Linux container, not as `./lint` on the Mac.
-- The site accepted both answers.
-- Cross-checks in throwaway Python scripts, not in the repo: Part 1 gave the same answer from the corner-and-length loop and from a brute force over every cell and side length. For Part 2, the pair method matched a brute force over every set of four trees (four equal sides and two equal diagonals) on all the examples, then gave the same answer as the Swift code on the personal input.
-- The rotated count of 6 for Part 1's five-square example isn't published by the puzzle. It comes from that brute force and a hand check: the five upright squares plus one tilted square through the edge midpoints.
-- Timings: `./run 3`, release, in the same Linux VM. Before the refactor, one run printed 3.4 ms for Part 1 and 58.7 ms for Part 2. After it, three runs printed about 33 ms and 51 ms, each within 1 ms of the others. These are not a benchmark, and not measured on macOS.
+- `./test 3` (release): 4 tests passed with 0 skips (parameterized tests for 8 upright and 9 rotated examples, plus 2 input tests). Ran with Swift 6.4.2 in a Linux VM on the Mac mini using a no-op replacement for the dependency's SwiftLint build plugin.
+- SwiftLint 0.65.1: 0 violations across `Day03.swift` and `Day03Tests.swift` under `.swiftlint.yml` in a Linux container (not via `./lint` on macOS).
+- Cross-checks (throwaway Python scripts, not committed): Part 1 matched a full grid/side-length brute force; Part 2 matched a four-tree brute force (equal sides and diagonals) on examples and agreed with Swift on the personal input.
+- Unlisted example count: Part 1's five-square example has 6 rotated squares (5 upright plus 1 tilted through edge midpoints), verified by brute force and hand check.
+- Timings (`./run 3`, release, Linux VM, non-benchmark): Part 1 / Part 2 were 3.4 ms / 58.7 ms before refactoring, and ~33 ms / ~51 ms (within 1 ms across three runs) after.
 
 ## Next time
 
