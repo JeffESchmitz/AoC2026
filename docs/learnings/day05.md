@@ -11,7 +11,7 @@
 ## What made the problem clearer
 
 - Goal: a screen starts at 0 and each button turns the number into another one. Part 1 wants the sum of every distinct number reachable in at most three presses. Part 2 allows any number of presses on a screen that shows at most four digits.
-- Representation and invariant: the screen is an `Int`, and each button is a case of a `Button` enum that reads its own label and has `press(on:)`. `reached` holds every number found so far, and `newest` holds only the ones found in the latest round.
+- Representation and invariant: the screen is an `Int`, and each button is a case of a `Button` enum that reads its own label and has `pressed(on:)`. `reached` holds every number found so far, and `newest` holds only the ones found in the latest round.
 - Why the approach fits: each round presses every button on `newest` and keeps what isn't in `reached` yet. Three rounds answer Part 1. Part 2 runs until a round finds nothing new, which must happen because only 10,000 numbers fit on the screen.
 - The four-digit rule: a press that would show more than four digits does nothing. That leaves a number already reached, so the code just drops results above 9999.
 - Time/space costs: at most 10,000 numbers, each pressed once per button. Space is the set of reached numbers.

@@ -31,39 +31,42 @@ final class Day05: AdventOfCodeDay {
         case backspace
 
         /// Reads a label such as `[7]`, `[*11]`, `[/2]`, `[1->9]`, `[oct]` or `[bksp]`.
+        /// Any other label gives `nil`.
         init?(label: Substring) {
             let name = label
                 .dropFirst()
                 .dropLast()
-            let amount = Int(name.dropFirst())
+            let sign = name.first
+            let numberAfterSign = Int(name.dropFirst())
             let swap = name.split(separator: "->")
+            let isNumber = Int(name) != nil
 
-            switch (name.first, amount) {
-            case _ where name == "oct":
+            if name == "oct" {
                 self = .octal
-            case _ where name == "bksp":
+            } else if name == "bksp" {
                 self = .backspace
-            case _ where swap.count == 2:
+            } else if swap.count == 2 {
                 self = .replace(String(swap[0]), with: String(swap[1]))
-            case ("*", let factor?):
+            } else if sign == "*", let factor = numberAfterSign {
                 self = .multiply(by: factor)
-            case ("/", let divisor?):
+            } else if sign == "/", let divisor = numberAfterSign {
                 self = .divide(by: divisor)
-            case _ where Int(name) != nil:
+            } else if isNumber {
                 self = .append(digits: String(name))
-            default:
+            } else {
                 return nil
             }
         }
 
         /// The value on the screen after this button is pressed.
-        func press(on value: Int) -> Int {
+        func pressed(on value: Int) -> Int {
             let screen = String(value)
 
             switch self {
             case .append(let digits):
                 let isBlank = value == 0
-                return Self.value(showing: isBlank ? digits : screen + digits)
+                let shown = isBlank ? digits : screen + digits
+                return Self.value(showing: shown)
             case .multiply(let factor):
                 return value * factor
             case .divide(let divisor):
@@ -98,7 +101,7 @@ final class Day05: AdventOfCodeDay {
             let pressed = newest
                 .flatMap { value in
                     buttons.map { button in
-                        button.press(on: value)
+                        button.pressed(on: value)
                     }
                 }
                 .filter { result in
