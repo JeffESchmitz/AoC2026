@@ -1,12 +1,11 @@
 # Day NN · Title
 
-Use this as a starting point for a real lesson, not as a requirement to fill every section. Save day notes as `dayNN.md`; practice notes can stay in your own scratch work. Replace prompts with observations and remove unused sections.
+[Solver](../../Sources/DayNN.swift) · [Tests](../../Tests/DayNNTests.swift) · [Puzzle](https://adventofcode.com/2026/day/NN)
 
 ## Context and status
 
 - Day/part or practice exercise:
 - Status: exploring / implemented / example verified / personal answer confirmed.
-- Help used: independent work, hint, explanation, pseudocode, or implementation.
 
 ## What made the problem clearer
 
@@ -19,18 +18,15 @@ Use this as a starting point for a real lesson, not as a requirement to fill eve
 
 - What I assumed or tried:
 - Small case or trace that challenged it:
-- What changed and why:
+- What changed and why (including refactors or cross-checks):
 
 ## Evidence
 
-- Exact command/check:
-- Result, including failures, skips, or checks not run:
-- For timings: input scope, build mode, repetitions, and whether setup is included.
+- Commands and checks (exact commands, passes, skips, or unrun checks):
+- Timings (if measured: input scope, build mode, repetitions, setup inclusion, non-benchmark note):
 
 ## Next time
 
 - Signal I want to recognize:
 - Small variation to retry without the old code:
-- Open question:
-
-Link the solver and tests using paths relative to this directory, such as `../../Sources/DayNN.swift` and `../../Tests/DayNNTests.swift`. Keep session cookies, personal puzzle input, and future-part spoilers out of the note. Record only completion and checks that actually happened.
+- Open question (optional):
