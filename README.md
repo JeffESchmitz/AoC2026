@@ -15,7 +15,7 @@ This repo was generated from gereon's [AoCTemplate](https://codeberg.org/gereon/
 ## ⭐ 2026 Progress
 
 ```
-███░░░░░░░░░░░░░░░░░░░░░░  Stars (6/50)
+█████░░░░░░░░░░░░░░░░░░░░  Stars (10/50)
 ```
 
 | Day | Title | Stars | Key Technique |
@@ -23,8 +23,8 @@ This repo was generated from gereon's [AoCTemplate](https://codeberg.org/gereon/
 | [1](Sources/Day01.swift) | [Dusty Shed](https://adventofcode.com/2026/day/1) | ⭐⭐ | Frequency count, sort, take three from either end |
 | [2](Sources/Day02.swift) | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | ⭐⭐ | Modular hop distance; greedy pick from color counts |
 | [3](Sources/Day03.swift) | [Foggy Forest](https://adventofcode.com/2026/day/3) | ⭐⭐ | Tree pairs as square sides; a quarter turn finds the other corners |
-| [4](Sources/Day04.swift) | [Day 4](https://adventofcode.com/2026/day/4) | | |
-| [5](Sources/Day05.swift) | [Day 5](https://adventofcode.com/2026/day/5) | | |
+| [4](Sources/Day04.swift) | [Perilous Pier](https://adventofcode.com/2026/day/4) | ⭐⭐ | Instruction list as unknowns; smallest length with no contradiction |
+| [5](Sources/Day05.swift) | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | ⭐⭐ | Buttons as an enum; search outward from 0 with a set of seen values |
 | [6](Sources/Day06.swift) | [Day 6](https://adventofcode.com/2026/day/6) | | |
 | [7](Sources/Day07.swift) | [Day 7](https://adventofcode.com/2026/day/7) | | |
 | [8](Sources/Day08.swift) | [Day 8](https://adventofcode.com/2026/day/8) | | |

@@ -5,37 +5,32 @@
 import Testing
 @testable import AdventOfCode
 
-// Paste the example input from the puzzle description here.
-fileprivate let testInput = """
-"""
+// The puzzle's public example. In at most three presses these six buttons reach 22
+// numbers that add up to 4268. With any number of presses on a four-digit screen, the
+// reachable numbers add up to 35332647.
+private let exampleButtons = "[9] [*9] [/2] [1->9] [oct] [bksp]"
 
-// The example tests are skipped until `testInput` is filled in, and the solution
-// tests until `./input.sh 5` has downloaded the puzzle input.
-// Replace each `nil` with the expected answer. Until then the test fails and
-// reports the answer your code computed.
+// The solution tests are skipped until `./input.sh 5` has downloaded the puzzle
+// input.
 @Suite("Day 5 Tests")
 struct Day05Tests {
-    @Test("Day 5 Part 1", .tags(.testInput), .enabled(if: !testInput.isEmpty, "no example input yet"))
+    @Test("Day 5 Part 1", .tags(.testInput))
     func testDay05_part1() async {
-        let day = Day05(input: testInput)
-        await expectAnswer(day.part1(), nil)
+        await expectAnswer(Day05(input: exampleButtons).part1(), 4268)
     }
 
     @Test("Day 5 Part 1 Solution", .enabled(if: !Day05.input.isEmpty, "no puzzle input yet"))
     func testDay05_part1_solution() async {
-        let day = Day05(input: Day05.input)
-        await expectAnswer(day.part1(), nil)
+        await expectAnswer(Day05(input: Day05.input).part1(), 22118)
     }
 
-    @Test("Day 5 Part 2", .tags(.testInput), .enabled(if: !testInput.isEmpty, "no example input yet"))
+    @Test("Day 5 Part 2", .tags(.testInput))
     func testDay05_part2() async {
-        let day = Day05(input: testInput)
-        await expectAnswer(day.part2(), nil)
+        await expectAnswer(Day05(input: exampleButtons).part2(), 35_332_647)
     }
 
     @Test("Day 5 Part 2 Solution", .enabled(if: !Day05.input.isEmpty, "no puzzle input yet"))
     func testDay05_part2_solution() async {
-        let day = Day05(input: Day05.input)
-        await expectAnswer(day.part2(), nil)
+        await expectAnswer(Day05(input: Day05.input).part2(), 43_595_896)
     }
 }
