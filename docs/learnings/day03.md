@@ -34,6 +34,8 @@
 
 ## Next time
 
-- Signal I want to recognize: "at any rotation" means treat points as vectors. A pair of points gives one side, and a quarter turn gives the rest. When a search finds the same shape several times, keep one canonical side or divide by the count, and watch for degenerate cases like a zero-length side. Also check whether Part 1 is just a filter on Part 2's search.
-- Small variation to retry without the old code: count right isosceles triangles whose right angle is at a tree, at any rotation. It is the same pair-plus-quarter-turn idea with one corner fewer. Work out how many times each triangle gets found before writing the count.
-- Open question: could Part 2 avoid generating the three-quarters of pairs that the side filter rejects, for example by sorting the trees first? Not tried.
+- Pattern signal: treat "any rotation" with vectors, derive remaining corners by quarter turns, filter or divide to deduplicate, and guard degenerate zero-length pairs. Check whether Part 1 is a filter on Part 2.
+- Practice variation: count right isosceles triangles with a tree at the right angle across all rotations using pair-plus-quarter-turn geometry, working out multiplicity before coding.
+- Open question: can Part 2 skip the ~75% of pairs rejected by the side filter (for example by pre-sorting trees)? Not yet explored.
+
+  
