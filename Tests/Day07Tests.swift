@@ -5,37 +5,48 @@
 import Testing
 @testable import AdventOfCode
 
-// Paste the example input from the puzzle description here.
-fileprivate let testInput = """
+// The puzzle's public example. Following the instructions puts the SHOVEL at 10185,13797.
+private let exampleInstructions = """
+A is at 10606,13707
+B is +17,-161 from A
+C is -91,+60 from D
+E is at 10379,13888
+G is +0,-0 from H
+SHOVEL is between F and C
+F is at 9960,13817
+D is between E and B
 """
 
-// The example tests are skipped until `testInput` is filled in, and the solution
-// tests until `./input.sh 7` has downloaded the puzzle input.
-// Replace each `nil` with the expected answer. Until then the test fails and
-// reports the answer your code computed.
+// The solution tests are skipped until `./input.sh 7` has downloaded the puzzle
+// input.
 @Suite("Day 7 Tests")
 struct Day07Tests {
-    @Test("Day 7 Part 1", .tags(.testInput), .enabled(if: !testInput.isEmpty, "no example input yet"))
+    @Test("Day 7 Part 1", .tags(.testInput))
     func testDay07_part1() async {
-        let day = Day07(input: testInput)
-        await expectAnswer(day.part1(), nil)
+        await expectAnswer(Day07(input: exampleInstructions).part1(), "10185,13797")
     }
 
     @Test("Day 7 Part 1 Solution", .enabled(if: !Day07.input.isEmpty, "no puzzle input yet"))
     func testDay07_part1_solution() async {
-        let day = Day07(input: Day07.input)
-        await expectAnswer(day.part1(), nil)
+        await expectAnswer(Day07(input: Day07.input).part1(), "19379,10762")
     }
 
-    @Test("Day 7 Part 2", .tags(.testInput), .enabled(if: !testInput.isEmpty, "no example input yet"))
+    // Made-up instructions where no location can be found one line at a time.
+    // Y and Z are each described through the other, so they have to be solved
+    // together: Y = (4, 6) and Z = (8, 2). X is halfway between them.
+    @Test("Day 7 Part 2", .tags(.testInput))
     func testDay07_part2() async {
-        let day = Day07(input: testInput)
-        await expectAnswer(day.part2(), nil)
+        let tangled = """
+        A is at 6,4
+        A is between Y and Z
+        Z is +4,-4 from Y
+        X is between Z and Y
+        """
+        await expectAnswer(Day07(input: tangled).part2(), "6,4")
     }
 
     @Test("Day 7 Part 2 Solution", .enabled(if: !Day07.input.isEmpty, "no puzzle input yet"))
     func testDay07_part2_solution() async {
-        let day = Day07(input: Day07.input)
-        await expectAnswer(day.part2(), nil)
+        await expectAnswer(Day07(input: Day07.input).part2(), "17818,10125")
     }
 }
