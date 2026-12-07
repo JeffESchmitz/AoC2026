@@ -104,35 +104,20 @@ final class Day07: AdventOfCodeDay {
             let name = words[0]
             let description = Array(words.dropFirst(2))  // the words after "NAME is"
 
-            switch (description.count, description[0]) {
-            case (2, "at"):
-                guard let point = Self.point(from: description[1]) else {
-                    return nil
-                }
+            // A line has a pair of numbers such as `123,456` or `+17,-161`, or none.
+            let numbers = line.fastIntegers()
+            let point = numbers.count == 2 ? Point(numbers[0], numbers[1]) : nil
+
+            switch (description.count, description[0], point) {
+            case (2, "at", let point?):
                 self.init(terms: [(name, 1)], equals: point)
-            case (4, "between"):
+            case (4, "between", nil):
                 self.init(terms: [(name, 2), (description[1], -1), (description[3], -1)], equals: .zero)
-            case (3, let numbers):
-                guard let step = Self.point(from: numbers) else {
-                    return nil
-                }
+            case (3, _, let step?):
                 self.init(terms: [(name, 1), (description[2], -1)], equals: step)
             default:
                 return nil
             }
-        }
-
-        /// Reads a pair of numbers such as `123,456` or `+17,-161`.
-        private static func point(from text: String) -> Point? {
-            let numbers = text
-                .split(separator: ",")
-                .compactMap { number in
-                    Int(number)
-                }
-            guard numbers.count == 2 else {
-                return nil
-            }
-            return Point(numbers[0], numbers[1])
         }
 
         /// Takes `factor` times another equation away from this one.
