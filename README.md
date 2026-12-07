@@ -15,36 +15,36 @@ This repo was generated from gereon's [AoCTemplate](https://codeberg.org/gereon/
 ## ⭐ 2026 Progress
 
 ```
-█████░░░░░░░░░░░░░░░░░░░░  Stars (10/50)
+███████░░░░░░░░░░░░░░░░░░  Stars (14/50)
 ```
 
-| Day | Title | Stars | Key Technique |
-|----:|-------|:-----:|---------------|
-| [1](Sources/Day01.swift) | [Dusty Shed](https://adventofcode.com/2026/day/1) | ⭐⭐ | Frequency count, sort, take three from either end |
-| [2](Sources/Day02.swift) | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | ⭐⭐ | Modular hop distance; greedy pick from color counts |
-| [3](Sources/Day03.swift) | [Foggy Forest](https://adventofcode.com/2026/day/3) | ⭐⭐ | Tree pairs as square sides; a quarter turn finds the other corners |
-| [4](Sources/Day04.swift) | [Perilous Pier](https://adventofcode.com/2026/day/4) | ⭐⭐ | Instruction list as unknowns; smallest length with no contradiction |
-| [5](Sources/Day05.swift) | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | ⭐⭐ | Buttons as an enum; search outward from 0 with a set of seen values |
-| [6](Sources/Day06.swift) | [Day 6](https://adventofcode.com/2026/day/6) | | |
-| [7](Sources/Day07.swift) | [Day 7](https://adventofcode.com/2026/day/7) | | |
-| [8](Sources/Day08.swift) | [Day 8](https://adventofcode.com/2026/day/8) | | |
-| [9](Sources/Day09.swift) | [Day 9](https://adventofcode.com/2026/day/9) | | |
-| [10](Sources/Day10.swift) | [Day 10](https://adventofcode.com/2026/day/10) | | |
-| [11](Sources/Day11.swift) | [Day 11](https://adventofcode.com/2026/day/11) | | |
-| [12](Sources/Day12.swift) | [Day 12](https://adventofcode.com/2026/day/12) | | |
-| [13](Sources/Day13.swift) | [Day 13](https://adventofcode.com/2026/day/13) | | |
-| [14](Sources/Day14.swift) | [Day 14](https://adventofcode.com/2026/day/14) | | |
-| [15](Sources/Day15.swift) | [Day 15](https://adventofcode.com/2026/day/15) | | |
-| [16](Sources/Day16.swift) | [Day 16](https://adventofcode.com/2026/day/16) | | |
-| [17](Sources/Day17.swift) | [Day 17](https://adventofcode.com/2026/day/17) | | |
-| [18](Sources/Day18.swift) | [Day 18](https://adventofcode.com/2026/day/18) | | |
-| [19](Sources/Day19.swift) | [Day 19](https://adventofcode.com/2026/day/19) | | |
-| [20](Sources/Day20.swift) | [Day 20](https://adventofcode.com/2026/day/20) | | |
-| [21](Sources/Day21.swift) | [Day 21](https://adventofcode.com/2026/day/21) | | |
-| [22](Sources/Day22.swift) | [Day 22](https://adventofcode.com/2026/day/22) | | |
-| [23](Sources/Day23.swift) | [Day 23](https://adventofcode.com/2026/day/23) | | |
-| [24](Sources/Day24.swift) | [Day 24](https://adventofcode.com/2026/day/24) | | |
-| [25](Sources/Day25.swift) | [Day 25](https://adventofcode.com/2026/day/25) | | |
+| Day | Title | Stars | Key Technique | Notes |
+|----:|-------|:-----:|---------------|:-----:|
+| [1](Sources/Day01.swift) | [Dusty Shed](https://adventofcode.com/2026/day/1) | ⭐⭐ | Frequency count, sort, take three from either end | [Notes](docs/learnings/day01.md) |
+| [2](Sources/Day02.swift) | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | ⭐⭐ | Modular hop distance; greedy pick from color counts | [Notes](docs/learnings/day02.md) |
+| [3](Sources/Day03.swift) | [Foggy Forest](https://adventofcode.com/2026/day/3) | ⭐⭐ | Tree pairs as square sides; a quarter turn finds the other corners | [Notes](docs/learnings/day03.md) |
+| [4](Sources/Day04.swift) | [Perilous Pier](https://adventofcode.com/2026/day/4) | ⭐⭐ | Instruction list as unknowns; smallest length with no contradiction | [Notes](docs/learnings/day04.md) |
+| [5](Sources/Day05.swift) | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | ⭐⭐ | Buttons as an enum; search outward from 0 with a set of seen values | [Notes](docs/learnings/day05.md) |
+| [6](Sources/Day06.swift) | [Obscured Airfield](https://adventofcode.com/2026/day/6) | ⭐⭐ | Rebuild a scrambled grid from step counts; try the eight orientations | [Notes](docs/learnings/day06.md) |
+| [7](Sources/Day07.swift) | [Lava Flows](https://adventofcode.com/2026/day/7) | ⭐⭐ | Every line as an equation; solve them together with exact fractions | [Notes](docs/learnings/day07.md) |
+| [8](Sources/Day08.swift) | [Day 8](https://adventofcode.com/2026/day/8) | | | |
+| [9](Sources/Day09.swift) | [Day 9](https://adventofcode.com/2026/day/9) | | | |
+| [10](Sources/Day10.swift) | [Day 10](https://adventofcode.com/2026/day/10) | | | |
+| [11](Sources/Day11.swift) | [Day 11](https://adventofcode.com/2026/day/11) | | | |
+| [12](Sources/Day12.swift) | [Day 12](https://adventofcode.com/2026/day/12) | | | |
+| [13](Sources/Day13.swift) | [Day 13](https://adventofcode.com/2026/day/13) | | | |
+| [14](Sources/Day14.swift) | [Day 14](https://adventofcode.com/2026/day/14) | | | |
+| [15](Sources/Day15.swift) | [Day 15](https://adventofcode.com/2026/day/15) | | | |
+| [16](Sources/Day16.swift) | [Day 16](https://adventofcode.com/2026/day/16) | | | |
+| [17](Sources/Day17.swift) | [Day 17](https://adventofcode.com/2026/day/17) | | | |
+| [18](Sources/Day18.swift) | [Day 18](https://adventofcode.com/2026/day/18) | | | |
+| [19](Sources/Day19.swift) | [Day 19](https://adventofcode.com/2026/day/19) | | | |
+| [20](Sources/Day20.swift) | [Day 20](https://adventofcode.com/2026/day/20) | | | |
+| [21](Sources/Day21.swift) | [Day 21](https://adventofcode.com/2026/day/21) | | | |
+| [22](Sources/Day22.swift) | [Day 22](https://adventofcode.com/2026/day/22) | | | |
+| [23](Sources/Day23.swift) | [Day 23](https://adventofcode.com/2026/day/23) | | | |
+| [24](Sources/Day24.swift) | [Day 24](https://adventofcode.com/2026/day/24) | | | |
+| [25](Sources/Day25.swift) | [Day 25](https://adventofcode.com/2026/day/25) | | | |
 
 **Total: 4/50 stars** ⭐ 🎄
 
