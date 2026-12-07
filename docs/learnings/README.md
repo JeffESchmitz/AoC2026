@@ -11,5 +11,6 @@ Use the [note template](TEMPLATE.md) when useful. Write what actually happened, 
 | [3 · Foggy Forest](day03.md) | For shapes at any rotation, a pair of points is one side and a quarter turn gives the rest. Keep one side direction so each shape counts once, and check whether Part 1 is a filter on Part 2. |
 | [4 · Perilous Pier](day04.md) | A pattern that repeats means spots a period apart must agree. Name the pattern's parts as unknowns, let the known values write equations, and look for a contradiction instead of building the answer. When a puzzle won't come into focus, write the brute force first. |
 | [5 · Rhythmic Factory](day05.md) | "Every number reachable" means a search over states with a set of what has been seen. A press limit is a number of rounds; no limit means run until a round finds nothing new. A move that does nothing can be dropped. |
+| [6 · Obscured Airfield](day06.md) | A grid given only as connections can be rebuilt from step counts: corners have two wires, and distances from two neighboring corners give each light a column and a row. An unknown orientation is one of eight turns and flips. |
 
 For recall, choose one completed lesson and try a small variation from [practice sessions](../practice.md). The [documentation map](../README.md) points to coaching, debugging, and prompts.
