@@ -13,5 +13,6 @@ Use the [note template](TEMPLATE.md) when useful. Write what actually happened, 
 | [5 · Rhythmic Factory](day05.md) | "Every number reachable" means a search over states with a set of what has been seen. A press limit is a number of rounds; no limit means run until a round finds nothing new. A move that does nothing can be dropped. |
 | [6 · Obscured Airfield](day06.md) | A grid given only as connections can be rebuilt from step counts: corners have two wires, and distances from two neighboring corners give each light a column and a row. An unknown orientation is one of eight turns and flips. |
 | [7 · Lava Flows](day07.md) | When a value can't be reached by following rules one at a time, treat every rule as an equation and solve them together. Use exact fractions as soon as halves appear. |
+| [8 · Word Pass](day08.md) | A string that grows by copying parts of itself, plus a position too large to build, means mapping the position back to where it was copied from. When step N adds N things, the totals are N(N+1)/2. |
 
 For recall, choose one completed lesson and try a small variation from [practice sessions](../practice.md). The [documentation map](../README.md) points to coaching, debugging, and prompts.

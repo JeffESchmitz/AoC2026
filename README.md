@@ -15,7 +15,7 @@ This repo was generated from gereon's [AoCTemplate](https://codeberg.org/gereon/
 ## ⭐ 2026 Progress
 
 ```
-███████░░░░░░░░░░░░░░░░░░  Stars (14/50)
+████████░░░░░░░░░░░░░░░░░  Stars (16/50)
 ```
 
 | Day | Title | Stars | Key Technique | Notes |
@@ -27,7 +27,7 @@ This repo was generated from gereon's [AoCTemplate](https://codeberg.org/gereon/
 | [5](Sources/Day05.swift) | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | ⭐⭐ | Buttons as an enum; search outward from 0 with a set of seen values | [Notes](docs/learnings/day05.md) |
 | [6](Sources/Day06.swift) | [Obscured Airfield](https://adventofcode.com/2026/day/6) | ⭐⭐ | Rebuild a scrambled grid from step counts; try the eight orientations | [Notes](docs/learnings/day06.md) |
 | [7](Sources/Day07.swift) | [Lava Flows](https://adventofcode.com/2026/day/7) | ⭐⭐ | Every line as an equation; solve them together with exact fractions | [Notes](docs/learnings/day07.md) |
-| [8](Sources/Day08.swift) | [Day 8](https://adventofcode.com/2026/day/8) | | | |
+| [8](Sources/Day08.swift) | [Word Pass](https://adventofcode.com/2026/day/8) | ⭐⭐ | Trace a position back through the copies; never build the string | [Notes](docs/learnings/day08.md) |
 | [9](Sources/Day09.swift) | [Day 9](https://adventofcode.com/2026/day/9) | | | |
 | [10](Sources/Day10.swift) | [Day 10](https://adventofcode.com/2026/day/10) | | | |
 | [11](Sources/Day11.swift) | [Day 11](https://adventofcode.com/2026/day/11) | | | |
