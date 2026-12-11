@@ -15,7 +15,7 @@ This repo was generated from gereon's [AoCTemplate](https://codeberg.org/gereon/
 ## ⭐ 2026 Progress
 
 ```
-██████████░░░░░░░░░░░░░░░  Stars (20/50)
+██████████████████████░░  Stars (22/24)
 ```
 
 | Day | Title | Stars | Key Technique | Notes |
@@ -30,23 +30,10 @@ This repo was generated from gereon's [AoCTemplate](https://codeberg.org/gereon/
 | [8](Sources/Day08.swift) | [Word Pass](https://adventofcode.com/2026/day/8) | ⭐⭐ | Trace a position back through the copies; never build the string | [Notes](docs/learnings/day08.md) |
 | [9](Sources/Day09.swift) | [Peaceful Parlor](https://adventofcode.com/2026/day/9) | ⭐⭐ | Shrink each tile's possible shapes; forbid early loops, then search | [Notes](docs/learnings/day09.md) |
 | [10](Sources/Day10.swift) | [Icy Expanse](https://adventofcode.com/2026/day/10) | ⭐⭐ | Search all the robots' positions at once, guided by pairs of robots | [Notes](docs/learnings/day10.md) |
-| [11](Sources/Day11.swift) | [Day 11](https://adventofcode.com/2026/day/11) | | | |
+| [11](Sources/Day11.swift) | [Sprawling Warehouse](https://adventofcode.com/2026/day/11) | ⭐⭐ | Run the program backward from the result, keeping values as ranges | [Notes](docs/learnings/day11.md) |
 | [12](Sources/Day12.swift) | [Day 12](https://adventofcode.com/2026/day/12) | | | |
-| [13](Sources/Day13.swift) | [Day 13](https://adventofcode.com/2026/day/13) | | | |
-| [14](Sources/Day14.swift) | [Day 14](https://adventofcode.com/2026/day/14) | | | |
-| [15](Sources/Day15.swift) | [Day 15](https://adventofcode.com/2026/day/15) | | | |
-| [16](Sources/Day16.swift) | [Day 16](https://adventofcode.com/2026/day/16) | | | |
-| [17](Sources/Day17.swift) | [Day 17](https://adventofcode.com/2026/day/17) | | | |
-| [18](Sources/Day18.swift) | [Day 18](https://adventofcode.com/2026/day/18) | | | |
-| [19](Sources/Day19.swift) | [Day 19](https://adventofcode.com/2026/day/19) | | | |
-| [20](Sources/Day20.swift) | [Day 20](https://adventofcode.com/2026/day/20) | | | |
-| [21](Sources/Day21.swift) | [Day 21](https://adventofcode.com/2026/day/21) | | | |
-| [22](Sources/Day22.swift) | [Day 22](https://adventofcode.com/2026/day/22) | | | |
-| [23](Sources/Day23.swift) | [Day 23](https://adventofcode.com/2026/day/23) | | | |
-| [24](Sources/Day24.swift) | [Day 24](https://adventofcode.com/2026/day/24) | | | |
-| [25](Sources/Day25.swift) | [Day 25](https://adventofcode.com/2026/day/25) | | | |
 
-**Total: 4/50 stars** ⭐ 🎄
+**Total: 22/24 stars** ⭐ 🎄
 
 ## 📚 Problem-solving toolkit
 
