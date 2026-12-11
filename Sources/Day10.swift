@@ -35,19 +35,32 @@ final class Day10: AdventOfCodeDay {
     /// One robot's own part of a region: the tiles it can reach, numbered from
     /// 0, with the tile it starts on and the tile of its shelter.
     private struct Chamber {
+        /// The four instructions, as positions in `Direction.cardinal`.
+        static let directions = Direction.cardinal.indices
+
         let start: Int
         let shelter: Int
 
-        /// `next[direction][tile]` is the tile a robot on `tile` is on after an
-        /// instruction to move in that direction. A blocked robot stays put.
-        let next: [[Int]]
+        /// `next[direction][tile]`, read through `tile(after:from:)`.
+        private let next: [[Int]]
 
-        /// `previous[direction][tile]` lists the tiles a robot could have been
-        /// on before that instruction left it on `tile`.
-        let previous: [[[Int]]]
+        /// `previous[direction][tile]`, read through `tiles(before:landingOn:)`.
+        private let previous: [[[Int]]]
 
         var tileCount: Int {
             next[0].count
+        }
+
+        /// The tile a robot on `tile` is on after an instruction to move in
+        /// `direction`. A blocked robot stays put.
+        func tile(after direction: Int, from tile: Int) -> Int {
+            next[direction][tile]
+        }
+
+        /// The tiles a robot could have been on before an instruction to move
+        /// in `direction` left it on `tile`.
+        func tiles(before direction: Int, landingOn tile: Int) -> [Int] {
+            previous[direction][tile]
         }
 
         /// `nil` unless the robot can reach exactly one shelter and no other robot.
@@ -84,13 +97,18 @@ final class Day10: AdventOfCodeDay {
     /// that bring both to their shelters, from every pair of tiles they could
     /// be on.
     private struct PairTable {
+        /// Which two robots of the region this table is for.
+        private let robots: (first: Int, second: Int)
+
         private let fewest: [Int?]
         private let secondTileCount: Int
 
         /// Works backward from "both in their shelters". Each round finds the
         /// pairs of tiles that are one instruction away from a pair found in
         /// the round before.
-        init(_ first: Chamber, _ second: Chamber) {
+        init(_ firstRobot: Int, _ secondRobot: Int, of chambers: [Chamber]) {
+            let first = chambers[firstRobot]
+            let second = chambers[secondRobot]
             let width = second.tileCount
             var fewest = [Int?](repeating: nil, count: first.tileCount * width)
             var newest = [(first.shelter, second.shelter)]
@@ -101,9 +119,10 @@ final class Day10: AdventOfCodeDay {
                 round += 1
                 var found: [(Int, Int)] = []
                 for (firstTile, secondTile) in newest {
-                    for direction in Direction.cardinal.indices {
-                        for firstBefore in first.previous[direction][firstTile] {
-                            for secondBefore in second.previous[direction][secondTile] where fewest[firstBefore * width + secondBefore] == nil {
+                    for direction in Chamber.directions {
+                        for firstBefore in first.tiles(before: direction, landingOn: firstTile) {
+                            let secondCameFrom = second.tiles(before: direction, landingOn: secondTile)
+                            for secondBefore in secondCameFrom where fewest[firstBefore * width + secondBefore] == nil {
                                 fewest[firstBefore * width + secondBefore] = round
                                 found.append((firstBefore, secondBefore))
                             }
@@ -112,13 +131,73 @@ final class Day10: AdventOfCodeDay {
                 }
                 newest = found
             }
+            robots = (firstRobot, secondRobot)
             self.fewest = fewest
             secondTileCount = width
         }
 
-        /// `nil` when no instructions bring both robots home from these tiles.
-        func instructions(from firstTile: Int, _ secondTile: Int) -> Int? {
-            fewest[firstTile * secondTileCount + secondTile]
+        /// The fewest instructions that bring this table's two robots home
+        /// from `tiles`, which holds one tile per robot of the region. `nil`
+        /// when no instructions do.
+        func instructions(from tiles: [Int]) -> Int? {
+            fewest[tiles[robots.first] * secondTileCount + tiles[robots.second]]
+        }
+    }
+
+    /// How many instructions a group of robots still needs, at the least. It
+    /// is the worst pair of robots, since the whole group can't finish sooner
+    /// than any two of its robots could on their own.
+    private struct Estimate {
+        private let tables: [PairTable]
+
+        /// One table for every two robots. A lone robot is paired with itself.
+        init(for chambers: [Chamber]) {
+            let robots = chambers.indices
+            let pairs = robots.flatMap { first in
+                robots
+                    .filter { second in
+                        second > first
+                    }
+                    .map { second in
+                        (first, second)
+                    }
+            }
+            let pairsOrLoneRobot = chambers.count == 1 ? [(0, 0)] : pairs
+            tables = pairsOrLoneRobot.map { first, second in
+                PairTable(first, second, of: chambers)
+            }
+        }
+
+        /// `tiles` holds one tile per robot. `nil` when some pair of robots
+        /// can never both get home from there.
+        func instructionsStillNeeded(from tiles: [Int]) -> Int? {
+            let perPair = tables.map { table in
+                table.instructions(from: tiles)
+            }
+            let everyPairCanFinish = !perPair.contains(nil)
+            return everyPairCanFinish ? perPair.compactMap(\.self).max() : nil
+        }
+    }
+
+    /// The positions the search still has to go on from. Each is kept under
+    /// its total: instructions used so far plus the estimate of those still
+    /// needed.
+    private struct Waiting {
+        private var positions: [Int: [[Int]]] = [:]
+
+        mutating func add(_ tiles: [Int], total: Int) {
+            positions[total, default: []].append(tiles)
+        }
+
+        /// Takes out a position with the smallest total. `nil` when none are left.
+        mutating func popSmallest() -> (total: Int, tiles: [Int])? {
+            guard let smallestTotal = positions.keys.min(), let tiles = positions[smallestTotal]?.popLast() else {
+                return nil
+            }
+            if positions[smallestTotal]?.isEmpty == true {
+                positions[smallestTotal] = nil
+            }
+            return (smallestTotal, tiles)
         }
     }
 
@@ -222,59 +301,33 @@ final class Day10: AdventOfCodeDay {
             guard chambers.count == robots.count, !chambers.isEmpty else {
                 return nil
             }
-            let robotNumbers = chambers.indices
-            let pairs = robotNumbers.count == 1 ? [(0, 0)] : robotNumbers.flatMap { first in
-                robotNumbers
-                    .filter { second in
-                        second > first
-                    }
-                    .map { second in
-                        (first, second)
-                    }
-            }
-            let tables = pairs.map { first, second in
-                PairTable(chambers[first], chambers[second])
-            }
-            let estimate = { (tiles: [Int]) -> Int? in
-                let perPair = zip(pairs, tables).map { pair, table in
-                    table.instructions(from: tiles[pair.0], tiles[pair.1])
-                }
-                let everyPairCanFinish = !perPair.contains(nil)
-                return everyPairCanFinish ? perPair.compactMap(\.self).max() : nil
-            }
-
+            let estimate = Estimate(for: chambers)
             let start = chambers.map(\.start)
             let home = chambers.map(\.shelter)
-            guard let firstEstimate = estimate(start) else {
+            guard let firstEstimate = estimate.instructionsStillNeeded(from: start) else {
                 return nil
             }
             var fewestSoFar = [start: 0]
-            var waiting = [firstEstimate: [start]]  // positions to go on from, by their total
+            var waiting = Waiting()
+            waiting.add(start, total: firstEstimate)
 
-            while let smallestTotal = waiting.keys.min() {
-                var positions = waiting[smallestTotal] ?? []
-                guard let tiles = positions.popLast() else {
-                    waiting[smallestTotal] = nil
-                    continue
-                }
-                waiting[smallestTotal] = positions
-
-                guard let used = fewestSoFar[tiles], let toGo = estimate(tiles), used + toGo == smallestTotal else {
+            while let (total, tiles) = waiting.popSmallest() {
+                guard let used = fewestSoFar[tiles], let toGo = estimate.instructionsStillNeeded(from: tiles), used + toGo == total else {
                     continue  // a cheaper way to this position was found after it was queued
                 }
                 if tiles == home {
                     return used
                 }
-                for direction in Direction.cardinal.indices {
+                for direction in Chamber.directions {
                     let moved = zip(chambers, tiles).map { chamber, tile in
-                        chamber.next[direction][tile]
+                        chamber.tile(after: direction, from: tile)
                     }
                     let isCheaper = used + 1 < fewestSoFar[moved] ?? .max
-                    guard isCheaper, let toGo = estimate(moved) else {
+                    guard isCheaper, let toGo = estimate.instructionsStillNeeded(from: moved) else {
                         continue
                     }
                     fewestSoFar[moved] = used + 1
-                    waiting[used + 1 + toGo, default: []].append(moved)
+                    waiting.add(moved, total: used + 1 + toGo)
                 }
             }
             return nil
