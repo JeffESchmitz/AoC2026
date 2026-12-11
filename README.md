@@ -15,7 +15,7 @@ This repo was generated from gereon's [AoCTemplate](https://codeberg.org/gereon/
 ## ⭐ 2026 Progress
 
 ```
-████████░░░░░░░░░░░░░░░░░  Stars (16/50)
+██████████░░░░░░░░░░░░░░░  Stars (20/50)
 ```
 
 | Day | Title | Stars | Key Technique | Notes |
@@ -28,8 +28,8 @@ This repo was generated from gereon's [AoCTemplate](https://codeberg.org/gereon/
 | [6](Sources/Day06.swift) | [Obscured Airfield](https://adventofcode.com/2026/day/6) | ⭐⭐ | Rebuild a scrambled grid from step counts; try the eight orientations | [Notes](docs/learnings/day06.md) |
 | [7](Sources/Day07.swift) | [Lava Flows](https://adventofcode.com/2026/day/7) | ⭐⭐ | Every line as an equation; solve them together with exact fractions | [Notes](docs/learnings/day07.md) |
 | [8](Sources/Day08.swift) | [Word Pass](https://adventofcode.com/2026/day/8) | ⭐⭐ | Trace a position back through the copies; never build the string | [Notes](docs/learnings/day08.md) |
-| [9](Sources/Day09.swift) | [Day 9](https://adventofcode.com/2026/day/9) | | | |
-| [10](Sources/Day10.swift) | [Day 10](https://adventofcode.com/2026/day/10) | | | |
+| [9](Sources/Day09.swift) | [Peaceful Parlor](https://adventofcode.com/2026/day/9) | ⭐⭐ | Shrink each tile's possible shapes; forbid early loops, then search | [Notes](docs/learnings/day09.md) |
+| [10](Sources/Day10.swift) | [Icy Expanse](https://adventofcode.com/2026/day/10) | ⭐⭐ | Search all the robots' positions at once, guided by pairs of robots | [Notes](docs/learnings/day10.md) |
 | [11](Sources/Day11.swift) | [Day 11](https://adventofcode.com/2026/day/11) | | | |
 | [12](Sources/Day12.swift) | [Day 12](https://adventofcode.com/2026/day/12) | | | |
 | [13](Sources/Day13.swift) | [Day 13](https://adventofcode.com/2026/day/13) | | | |

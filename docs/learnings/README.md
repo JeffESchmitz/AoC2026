@@ -14,5 +14,7 @@ Use the [note template](TEMPLATE.md) when useful. Write what actually happened, 
 | [6 · Obscured Airfield](day06.md) | A grid given only as connections can be rebuilt from step counts: corners have two wires, and distances from two neighboring corners give each light a column and a row. An unknown orientation is one of eight turns and flips. |
 | [7 · Lava Flows](day07.md) | When a value can't be reached by following rules one at a time, treat every rule as an equation and solve them together. Use exact fractions as soon as halves appear. |
 | [8 · Word Pass](day08.md) | A string that grows by copying parts of itself, plus a position too large to build, means mapping the position back to where it was copied from. When step N adds N things, the totals are N(N+1)/2. |
+| [9 · Peaceful Parlor](day09.md) | "Deduce as much as you can" means a set of options per cell, shrunk until nothing changes. A rule about the whole board needs its own check, and a search once deduction stalls. |
+| [10 · Icy Expanse](day10.md) | Several things moved by one shared sequence means searching over all their positions together. When that is too big, guide the search with an estimate from smaller groups that can never be too high. |
 
 For recall, choose one completed lesson and try a small variation from [practice sessions](../practice.md). The [documentation map](../README.md) points to coaching, debugging, and prompts.
