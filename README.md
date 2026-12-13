@@ -15,7 +15,7 @@ This repo was generated from gereon's [AoCTemplate](https://codeberg.org/gereon/
 ## ⭐ 2026 Progress
 
 ```
-██████████████████████░░  Stars (22/24)
+████████████████████████  Stars (24/24)
 ```
 
 | Day | Title | Stars | Key Technique | Notes |
@@ -31,9 +31,9 @@ This repo was generated from gereon's [AoCTemplate](https://codeberg.org/gereon/
 | [9](Sources/Day09.swift) | [Peaceful Parlor](https://adventofcode.com/2026/day/9) | ⭐⭐ | Shrink each tile's possible shapes; forbid early loops, then search | [Notes](docs/learnings/day09.md) |
 | [10](Sources/Day10.swift) | [Icy Expanse](https://adventofcode.com/2026/day/10) | ⭐⭐ | Search all the robots' positions at once, guided by pairs of robots | [Notes](docs/learnings/day10.md) |
 | [11](Sources/Day11.swift) | [Sprawling Warehouse](https://adventofcode.com/2026/day/11) | ⭐⭐ | Run the program backward from the result, keeping values as ranges | [Notes](docs/learnings/day11.md) |
-| [12](Sources/Day12.swift) | [Day 12](https://adventofcode.com/2026/day/12) | | | |
+| [12](Sources/Day12.swift) | [Unfathomable Workshop](https://adventofcode.com/2026/day/12) | ⭐⭐ | Cross every room through its middle doors; work out the steps one size at a time | [Notes](docs/learnings/day12.md) |
 
-**Total: 22/24 stars** ⭐ 🎄
+**Total: 24/24 stars** ⭐ 🎄
 
 ## 📚 Problem-solving toolkit
 

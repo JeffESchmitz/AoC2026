@@ -17,5 +17,6 @@ Use the [note template](TEMPLATE.md) when useful. Write what actually happened, 
 | [9 · Peaceful Parlor](day09.md) | "Deduce as much as you can" means a set of options per cell, shrunk until nothing changes. A rule about the whole board needs its own check, and a search once deduction stalls. |
 | [10 · Icy Expanse](day10.md) | Several things moved by one shared sequence means searching over all their positions together. When that is too big, guide the search with an estimate from smaller groups that can never be too high. |
 | [11 · Sprawling Warehouse](day11.md) | "How many inputs give this output" with steps that can be undone means working backward from the output, with ranges in place of single values. |
+| [12 · Unfathomable Workshop](day12.md) | A map built from copies of itself, and far too big to build, means finding what one piece looks like from the outside and working that out one size at a time. |
 
 For recall, choose one completed lesson and try a small variation from [practice sessions](../practice.md). The [documentation map](../README.md) points to coaching, debugging, and prompts.
